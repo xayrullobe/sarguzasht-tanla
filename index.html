@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarguzashtni Tanla</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50 flex flex-col items-center justify-center h-screen font-sans text-center px-4">
+  <h1 class="text-3xl font-bold mb-4">🗺️ Sarguzashtni Tanla</h1>
+  <p id="story" class="text-lg text-gray-800 mb-6"></p>
+  <div id="choices" class="flex flex-col gap-4"></div>
+
+  <script>
+    const storyEl = document.getElementById('story');
+    const choicesEl = document.getElementById('choices');
+
+    const scenes = {
+      start: {
+        text: "Siz Minecraft o‘rmonida uyg‘onasiz. Atrof jim. Oldingizda ikki yo‘l bor.",
+        choices: [
+          { text: "Chapga buril", next: "river" },
+          { text: "O‘ngga buril", next: "cave" }
+        ]
+      },
+      river: {
+        text: "Siz daryo bo‘yiga yetasiz. Suv tiniq, lekin narigi tomonda biror narsa harakatlanmoqda.",
+        choices: [
+          { text: "Suvdan o‘ting", next: "village" },
+          { text: "Orqaga qayting", next: "start" }
+        ]
+      },
+      cave: {
+        text: "Siz qorong‘i g‘orga kirasiz. Ichkaridan g‘alati tovushlar eshitiladi.",
+        choices: [
+          { text: "Ichkariga kir", next: "dragon" },
+          { text: "G‘ordan chiq", next: "start" }
+        ]
+      },
+      village: {
+        text: "Siz Minecraft qishlog‘iga yetasiz. Aholi sizni kutib oladi.",
+        choices: [
+          { text: "Ular bilan qoling", next: "endGood" },
+          { text: "Yana yo‘lga chiqing", next: "start" }
+        ]
+      },
+      dragon: {
+        text: "Siz ajdar bilan to‘qnashasiz! U sizga qarab nafas olmoqda.",
+        choices: [
+          { text: "Kurashing", next: "endBattle" },
+          { text: "Qoching", next: "start" }
+        ]
+      },
+      endGood: {
+        text: "🎉 Siz tinch hayot kechirasiz va Minecraft qishlog‘ida do‘stlar orttirasiz.",
+        choices: []
+      },
+      endBattle: {
+        text: "🔥 Siz ajdar bilan kurashib, g‘alaba qozonasiz. Endi siz afsonaviy qahramonsiz!",
+        choices: []
+      }
+    };
+
+    function renderScene(key) {
+      const scene = scenes[key];
+      storyEl.textContent = scene.text;
+      choicesEl.innerHTML = "";
+
+      scene.choices.forEach(choice => {
+        const btn = document.createElement('button');
+        btn.textContent = choice.text;
+        btn.className = "bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600";
+        btn.addEventListener('click', () => renderScene(choice.next));
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    renderScene("start");
+  </script>
+</body>
+</html>
